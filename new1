@@ -71,6 +71,70 @@ case $ch in
         ;;
 esac
 
+======================================
+
+# 1. Update and Install Git
+sudo apt update
+sudo apt install openssh-server -y
+ip a
+sudo apt install git -y
+git --version
+
+# 2. Create Directory and Initialize Git
+mkdir git
+cd git
+git init
+touch myfile
+nano myfile
+git status
+git add .
+git status
+git commit -m "File Created"
+
+# 3. Configure Git
+git config --global user.email "you@example.com"
+git config --global user.name "Your Name"
+git config --list
+
+# 4. Commit and Check History
+git commit -m "File Created"
+git log
+git show
+
+# 5. Connect to GitHub Repository
+git remote add origin https://github.com/username/project.git
+git push -u origin master --force
+
+# 6. Branch Commands
+git branch
+git checkout -b iacsd
+git switch -c DBDA
+git branch iacsd
+git checkout iacsd
+
+# 7. Create and Push New File
+nano newfile
+git add .
+git commit -m "New branch new file"
+git push origin iacsd
+
+# 8. Pull and Merge Branch
+git pull origin master
+git merge iacsd
+git push origin master
+
+# 9. Create DBDA Branch
+git checkout -b DBDA
+git branch
+nano dbdafile
+git add .
+git commit -m "DBDA branch"
+git push origin DBDA
+
+# 10. Delete a Branch
+git branch -d branchname
+git branch -D branchname
+
 
 
 
