@@ -11,3 +11,20 @@
     }
   ]
 }
+
+
+sudo apt install docker.io
+mkdir docker_project
+cd docker_project
+nano app.py
+nano Dockerfile
+sudo docker build -t myapp .
+sudo docker images
+sudo docker run -it myapp
+
+=======================================
+
+FROM python:3.11-slim
+WORKDIR /app
+copy app.py
+CMD ["python","app.py"]
